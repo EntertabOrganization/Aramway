@@ -3,7 +3,6 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import AnimateIn from "@/components/AnimateIn";
 import ValueBadge from "@/components/ValueBadge";
-import AboutVideo from "@/components/AboutVideo";
 import ContactSection from "@/components/ContactSection";
 import { site } from "@/lib/site";
 
@@ -90,7 +89,16 @@ export default function AboutPage() {
               </p>
             </AnimateIn>
             <AnimateIn delay={0.1}>
-              <AboutVideo />
+              <div className="relative aspect-video overflow-hidden rounded-3xl bg-ink">
+                <Image
+                  src="/images/who-we-are.webp"
+                  alt="ARAMWAY team"
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1140px) 50vw, 518px"
+                  className="object-cover"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-ink/40" />
+              </div>
             </AnimateIn>
           </div>
         </div>
